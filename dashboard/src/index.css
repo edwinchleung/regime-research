@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Background layers - creating subtle depth */
+  --bg-1: #0A0A0B;
+  --bg-2: #111113;
+  --bg-3: #18181B;
+  --bg-4: #27272A;
+
+  /* Text hierarchy */
+  --text-primary: #FAFAFA;
+  --text-secondary: #A1A1AA;
+  --text-tertiary: #71717A;
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.15);
+
+  /* Data colors - strategic, purposeful */
+  --color-positive: #10B981;
+  --color-negative: #EF4444;
+  --color-neutral: #3B82F6;
+  --color-accent: #8B5CF6;
+  --color-accent-hover: #9F7AEA;
+
+  /* Chart colors - muted, data-focused */
+  --chart-1: #8B5CF6;
+  --chart-2: #3B82F6;
+  --chart-3: #10B981;
+  --chart-4: #F59E0B;
+  --chart-5: #EF4444;
+
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+
+  /* Border radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 200ms ease;
+
+  /* Legacy shadcn compatibility */
+  --background: var(--bg-1);
+  --foreground: var(--text-primary);
+  --card: var(--bg-2);
+  --card-foreground: var(--text-primary);
+  --primary: var(--color-accent);
+  --primary-foreground: #FFFFFF;
+  --muted: var(--bg-3);
+  --muted-foreground: var(--text-secondary);
+  --border: var(--border-default);
+  --input: var(--bg-3);
+  --ring: var(--color-accent);
+  --destructive: var(--color-negative);
+  --popover: var(--bg-2);
+  --popover-foreground: var(--text-primary);
+  --accent: var(--bg-3);
+  --accent-foreground: var(--text-primary);
+  --radius: 0.75rem;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-[var(--bg-1)] text-[var(--text-primary)];
+  font-family: "Geist Variable", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@theme inline {
+  --font-sans: 'Geist Variable', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+
+  /* Map custom properties to Tailwind */
+  --color-bg-1: var(--bg-1);
+  --color-bg-2: var(--bg-2);
+  --color-bg-3: var(--bg-3);
+  --color-bg-4: var(--bg-4);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-default: var(--border-default);
+  --color-border-strong: var(--border-strong);
+  --color-positive: var(--color-positive);
+  --color-negative: var(--color-negative);
+  --color-neutral: var(--color-neutral);
+  --color-accent: var(--color-accent);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Legacy shadcn compatibility */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+@layer base {
+  * {
+    @apply border-[var(--border-default)] outline-[var(--color-accent)]/50;
+  }
+
+  body {
+    @apply bg-[var(--bg-1)] text-[var(--text-primary)];
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  /* Focus styles */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-[var(--color-accent)] ring-offset-2 ring-offset-[var(--bg-1)];
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-[var(--bg-2)];
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-[var(--bg-4)] rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-[var(--text-tertiary)];
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Utility classes */
+@layer components {
+  .card-elevated {
+    @apply bg-[var(--bg-2)] border border-[var(--border-default)] rounded-xl shadow-sm;
+  }
+
+  .text-data {
+    @apply font-mono tabular-nums;
+  }
+
+  .text-positive {
+    @apply text-[var(--color-positive)];
+  }
+
+  .text-negative {
+    @apply text-[var(--color-negative)];
+  }
+
+  .btn-primary {
+    @apply bg-[var(--color-accent)] text-white px-5 py-2.5 rounded-lg;
+    @apply hover:bg-[var(--color-accent-hover)] transition-all duration-150;
+    @apply active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply bg-[var(--bg-3)] text-[var(--text-primary)] px-5 py-2.5 rounded-lg;
+    @apply border border-[var(--border-default)];
+    @apply hover:bg-[var(--bg-4)] hover:border-[var(--border-strong)] transition-all duration-150;
+    @apply active:scale-[0.98];
+  }
+}
